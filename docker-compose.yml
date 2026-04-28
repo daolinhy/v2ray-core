@@ -1,0 +1,15 @@
+services:
+  devgo:
+    image: golang:1.26.2-alpine3.23
+    container_name: devgo
+    ports:
+      - 8000:8000
+    volumes: 
+      - ./:/app
+    environment: 
+      - TZ=Asia/Shanghai
+    command: [ "tail", "-f","/dev/null" ]
+networks:
+  default:
+    external: true
+    name: web

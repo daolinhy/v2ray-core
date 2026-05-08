@@ -1,0 +1,51 @@
+{
+    "log": {
+        "loglevel": "debug",
+        "access": "log/access.log",
+        "error": "log/error.log"
+    },
+    "inbounds": [
+        {
+            "listen": "0.0.0.0",
+            "port": 11443,
+            "protocol": "vless",
+            "settings": {
+                "clients": [
+                    {
+                        "id": "ffac6240-8209-4674-beeb-6e07e268c92c",
+                        "flow": "xtls-rprx-vision"
+                    }
+                ],
+                "decryption": "none"
+            },
+            "streamSettings": {
+                "network": "tcp",
+                "security": "reality",
+                "realitySettings": {
+                    "dest": "1.1.1.1:443",
+                    "serverNames": [
+                        ""
+                    ],
+                    "privateKey": "eIXNQueuT36qj8U_bL9r5oyCaIg0-NyKpmnShzOj-1I",
+                    "shortIds": [
+                        "1f77af9d889bb527"
+                    ]
+                }
+            },
+            "sniffing": {
+                "enabled": true,
+                "destOverride": [
+                    "http",
+                    "tls",
+                    "quic"
+                ]
+            }
+        }
+    ],
+    "outbounds": [
+        {
+            "protocol": "freedom",
+            "tag": "direct"
+        }
+    ]
+}

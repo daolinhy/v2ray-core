@@ -19,6 +19,7 @@ func Execute() {
 	}
 	flag.Parse()
 	args := flag.Args()
+	fmt.Print("args:",args)
 	if len(args) < 1 {
 		PrintUsage(os.Stderr, RootCommand)
 		return

@@ -30,3 +30,4 @@ errorgen
 [._]*.un~
 
 .golangci.yml
+log
